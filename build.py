@@ -3,7 +3,7 @@ import hashlib
 from importlib import metadata
 import os
 from pathlib import Path
-import re
+import ast
 import shutil
 import subprocess
 import sys
@@ -11,7 +11,10 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-VERSION = re.search(r'^VERSION = "([0-9.]+)"', (ROOT/'pad.py').read_text(encoding='utf8'), re.M)[1]
+source = ast.parse((ROOT/'pad.py').read_text(encoding='utf8'))
+VERSION = next(ast.literal_eval(stmt.value) for stmt in source.body
+               if isinstance(stmt, ast.Assign) and isinstance(stmt.targets[0], ast.Name)
+               and stmt.targets[0].id == 'VERSION')
 STEM = f'Soundpad-v{VERSION}-windows-x64'
 FFMPEG = ROOT / 'app/tools/ffmpeg.exe'
 
