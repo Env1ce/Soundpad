@@ -1,0 +1,19 @@
+# Only release sources are tracked in this working folder.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/THIRD_PARTY.md
+!/requirements.txt
+!/build.py
+!/pad.py
+!/audio_engine.py
+!/video_import.py
+!/pad.ico
+!/test_pad.py
+!/test_presets.py
+!/test_video.py
+!/test_support.py
+!/CHANGELOG.md
+!/notices/
+!/notices/*.txt
